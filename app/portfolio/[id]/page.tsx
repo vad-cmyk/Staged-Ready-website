@@ -99,6 +99,8 @@ export default function CaseStudyPage({ params }: { params: { id: string } }) {
                     beforeAlt={p.beforeAlt}
                     afterAlt={p.afterAlt}
                     aspectRatio={p.aspectRatio}
+                    sizes="(min-width: 1024px) 480px, calc(100vw - 48px)"
+                    priority
                   />
                   <p style={{ fontSize: '0.75rem', color: '#6B6460', marginTop: '0.75rem' }}>Drag the photo to compare before and after.</p>
                 </div>

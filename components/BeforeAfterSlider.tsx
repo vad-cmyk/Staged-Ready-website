@@ -12,7 +12,21 @@ type Props = {
   afterAlt?: string;
   /** CSS aspect-ratio of the frame, e.g. '4 / 5' for portrait photos. */
   aspectRatio?: string;
+  /** Set when the slider is visible on load (top of the page): loads straight away at high priority. */
+  priority?: boolean;
+  /** Rendered width of the slider, for picking the right image size. */
+  sizes?: string;
 };
+
+// Local photos go through the Next.js image optimiser (WebP, resized to the screen).
+const WIDTHS = [640, 828, 1080];
+const optimised = (src: string) =>
+  src.startsWith('/') && !src.startsWith('/_next/')
+    ? {
+        src: `/_next/image?url=${encodeURIComponent(src)}&w=1080&q=75`,
+        srcSet: WIDTHS.map((w) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75 ${w}w`).join(', '),
+      }
+    : { src };
 
 export default function BeforeAfterSlider({
   beforeImage,
@@ -22,7 +36,13 @@ export default function BeforeAfterSlider({
   beforeAlt,
   afterAlt,
   aspectRatio = '4 / 3',
+  priority = false,
+  sizes = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw',
 }: Props) {
+  // React 18 passes the lowercase attribute through to the DOM as-is
+  const loading: React.ImgHTMLAttributes<HTMLImageElement> = priority
+    ? ({ loading: 'eager', fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)
+    : { loading: 'lazy' };
   const [position, setPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
@@ -60,13 +80,14 @@ export default function BeforeAfterSlider({
       onPointerCancel={onPointerUp}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={afterImage} alt={afterAlt ?? afterLabel} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" draggable={false} />
+      <img {...optimised(afterImage)} sizes={sizes} alt={afterAlt ?? afterLabel} {...loading} decoding="async" className="absolute inset-0 w-full h-full object-cover" draggable={false} />
       <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={beforeImage}
+          {...optimised(beforeImage)}
+          sizes={sizes}
           alt={beforeAlt ?? beforeLabel}
-          loading="lazy"
+          {...loading}
           decoding="async"
           className="absolute inset-0 h-full object-cover"
           style={{ width: `${(100 / position) * 100 || 0}%`, maxWidth: 'none' }}
