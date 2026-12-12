@@ -9,9 +9,33 @@ type GalleryItem = {
   ariaLabel: string;
   transitionDelay: string;
   tall?: boolean;
+  /** Intrinsic size; defaults to a landscape 1200×800 */
+  width?: number;
+  height?: number;
 };
 
+// Norwich new development — finished rooms (portrait photos, shown tall)
+const dev = (file: string, alt: string, delay: string): GalleryItem => ({
+  category: 'sale',
+  full: `/_next/image?url=${encodeURIComponent(`/images/portfolio/norwich-development/${file}`)}&w=1920&q=80`,
+  src: `/images/portfolio/norwich-development/${file}`,
+  alt,
+  ariaLabel: `View: ${alt}`,
+  transitionDelay: delay,
+  tall: true,
+  width: 1067,
+  height: 1600,
+});
+
 const GALLERY_ITEMS: GalleryItem[] = [
+  dev('open-plan-living.jpg', 'Staged open-plan living room with a corner sofa and kitchen beyond, Norwich new development', '0s'),
+  dev('main-bedroom.jpg', 'Staged main bedroom with a grey headboard, bench and lamps, Norwich new development', '0.05s'),
+  dev('living-dining.jpg', 'Staged living and dining room with rattan chairs and a round dining table, Norwich new development', '0.1s'),
+  dev('bathroom.jpg', 'Styled bathroom with a freestanding bath and brass taps, Norwich new development', '0.15s'),
+  dev('living-room.jpg', 'Staged panelled living room with sofas and a coffee table, Norwich new development', '0.2s'),
+  dev('bedroom.jpg', 'Staged blue bedroom with a bench at the foot of the bed, Norwich new development', '0.25s'),
+  dev('kitchen.jpg', 'Sage green shaker kitchen with a wooden worktop, Norwich new development', '0.3s'),
+  dev('hallway.jpg', 'Styled hallway with a console table, mirror and runner, Norwich new development', '0.35s'),
   {
     category: 'hmo',
     full: '/brand_assets/IMG_0503.JPG',
@@ -186,8 +210,8 @@ export default function PortfolioGallery() {
             <Image
               src={item.src}
               alt={item.alt}
-              width={1200}
-              height={800}
+              width={item.width ?? 1200}
+              height={item.height ?? 800}
               sizes="(max-width: 768px) 50vw, 33vw"
               style={item.tall ? { height: '100%' } : undefined}
             />

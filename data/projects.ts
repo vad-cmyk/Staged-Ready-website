@@ -29,6 +29,8 @@
 //   result: 'Sold within 3 weeks',
 // },
 
+export type RoomPair = { room: string; before: string; after: string };
+
 export type Project = {
   id: string;
   title: string;
@@ -44,6 +46,9 @@ export type Project = {
   afterAlt?: string;
   /** Photo frame shape, e.g. '4 / 5' for portrait shots (default '4 / 3') */
   aspectRatio?: string;
+  /** Room-by-room before/after photos. When set, the project gets its own
+   *  page at /portfolio/<id> and the card links to it. */
+  gallery?: RoomPair[];
   /** A short client quote shown on the card, e.g. "Jaz made the whole process effortless." */
   feedback?: string;
 };
@@ -51,6 +56,16 @@ export type Project = {
 // Locations are listed as Norfolk pending exact towns from Vad.
 // beforeImage + feedback: [VAD TO SUPPLY] — the card upgrades itself to a
 // before/after slider and shows the quote as soon as they're added here.
+// Numbered photos in /public/images/portfolio/norwich-apt<N>/ come in
+// before/after pairs: an odd number is the empty room, the next number the
+// same room staged.
+const pairs = (apt: number, rooms: [number, string][]): RoomPair[] =>
+  rooms.map(([n, room]) => ({
+    room,
+    before: `/images/portfolio/norwich-apt${apt}/${String(n).padStart(2, '0')}.jpg`,
+    after: `/images/portfolio/norwich-apt${apt}/${String(n + 1).padStart(2, '0')}.jpg`,
+  }));
+
 export const projects: Project[] = [
   // Norwich new development — 3 apartments staged for sale in 8 days (Dec 2026).
   // Results confirmed by Vad: apartments 2 and 6 sold within 2 weeks of staging.
@@ -67,6 +82,16 @@ export const projects: Project[] = [
     stagedIn: '8 days (all three apartments)',
     result: 'Sold within 2 weeks of staging',
     summary: 'One of three apartments in a new development block, staged for sale throughout.',
+    gallery: pairs(2, [
+      [1, 'Main bedroom'],
+      [3, 'Main bedroom'],
+      [5, 'Main bedroom'],
+      [11, 'Bathroom'],
+      [13, 'Second bedroom'],
+      [15, 'Open-plan living and kitchen'],
+      [17, 'Kitchen'],
+      [19, 'Kitchen and dining'],
+    ]),
   },
   {
     id: 'norwich-development-apartment-6',
@@ -81,6 +106,21 @@ export const projects: Project[] = [
     stagedIn: '8 days (all three apartments)',
     result: 'Sold within 2 weeks of staging',
     summary: 'Open-plan living, dining, bedrooms and bathrooms furnished and styled for viewings.',
+    gallery: pairs(6, [
+      [21, 'Living room'],
+      [23, 'Living room'],
+      [25, 'Dining area'],
+      [9, 'Main bedroom'],
+      [11, 'Main bedroom'],
+      [13, 'Main bedroom'],
+      [7, 'Second bedroom'],
+      [1, 'Study'],
+      [3, 'Study'],
+      [5, 'Study'],
+      [15, 'Bathroom'],
+      [19, 'Bathroom'],
+      [17, 'Shower room'],
+    ]),
   },
   {
     id: 'norwich-development-apartment-5',
@@ -94,6 +134,19 @@ export const projects: Project[] = [
     aspectRatio: '4 / 5',
     stagedIn: '8 days (all three apartments)',
     summary: 'Panelled period-style rooms staged to show buyers the space and light.',
+    gallery: pairs(5, [
+      [1, 'Living room'],
+      [3, 'Living room'],
+      [5, 'Living room'],
+      [7, 'Main bedroom'],
+      [9, 'Main bedroom'],
+      [11, 'Second bedroom'],
+      [13, 'Second bedroom'],
+      [15, 'Second bedroom'],
+      [21, 'Kitchen'],
+      [17, 'Bathroom'],
+      [19, 'Hallway'],
+    ]),
   },
   {
     id: 'barn-conversion-serviced-accommodation',

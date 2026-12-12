@@ -188,20 +188,60 @@ export default function SiteInteractions() {
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
     const lightboxClose = document.getElementById('lightbox-close');
-    const closeLightbox = () => {
-      lightbox?.classList.remove('open');
-      document.body.style.overflow = '';
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const lightboxCount = document.getElementById('lightbox-count');
+    // The set the viewer steps through: every gallery photo currently shown
+    const visibleItems = () =>
+      Array.from(galleryItems).filter((el) => (el as HTMLElement).offsetParent !== null) as HTMLElement[];
+    let current = -1;
+    let opener: HTMLElement | null = null;
+    const show = (index: number) => {
+      const items = visibleItems();
+      if (!items.length || !lightboxImg || !lightbox) return;
+      current = (index + items.length) % items.length;
+      const item = items[current];
+      const src = item.dataset.full;
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = item.querySelector('img')?.getAttribute('alt') || '';
+      lightbox.classList.toggle('has-set', items.length > 1);
+      if (lightboxCount) lightboxCount.textContent = items.length > 1 ? `${current + 1} / ${items.length}` : '';
     };
+    const closeLightbox = () => {
+      if (!lightbox?.classList.contains('open')) return;
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      opener?.focus();
+    };
+    // Swipe left/right on phones
+    let touchX: number | null = null;
+    if (lightbox) {
+      on(lightbox, 'touchstart', (e: Event) => { touchX = (e as TouchEvent).touches[0].clientX; }, { passive: true });
+      on(lightbox, 'touchend', (e: Event) => {
+        if (touchX === null) return;
+        const dx = (e as TouchEvent).changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      });
+    }
+    if (lightboxPrev) on(lightboxPrev, 'click', () => show(current - 1));
+    if (lightboxNext) on(lightboxNext, 'click', () => show(current + 1));
+    on(document, 'keydown', (e: Event) => {
+      if (!lightbox?.classList.contains('open')) return;
+      const key = (e as KeyboardEvent).key;
+      if (key === 'ArrowLeft') show(current - 1);
+      if (key === 'ArrowRight') show(current + 1);
+    });
     galleryItems.forEach((itemEl) => {
       const item = itemEl as HTMLElement;
       const onClick = () => {
-        const src = item.dataset.full;
-        if (src && lightboxImg && lightbox) {
-          lightboxImg.src = src;
-          lightboxImg.alt = item.querySelector('img')?.getAttribute('alt') || '';
-          lightbox.classList.add('open');
-          document.body.style.overflow = 'hidden';
-        }
+        if (!lightbox) return;
+        opener = item;
+        show(visibleItems().indexOf(item));
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lightboxClose?.focus();
       };
       const onKeydown = (e: Event) => {
         const ke = e as KeyboardEvent;

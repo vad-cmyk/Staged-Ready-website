@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { projects, type Project } from '@/data/projects';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 
@@ -39,7 +40,13 @@ function CaseStudyCard({ project }: { project: Project }) {
           {project.propertyType === 'sale' ? 'For Sale' : project.propertyType === 'hmo' ? 'HMO' : 'Serviced Accommodation'}
         </span>
         <h3 className="font-display" style={{ fontSize: '1.5rem', fontWeight: 400, color: '#2D2926', margin: '0.75rem 0 0.25rem' }}>
-          {project.title}
+          {project.gallery?.length ? (
+            <Link href={`/portfolio/${project.id}`} className="case-title-link">
+              {project.title}
+            </Link>
+          ) : (
+            project.title
+          )}
         </h3>
         <p style={{ fontSize: '0.875rem', color: '#6B6460', marginBottom: '0.75rem' }}>{project.location}</p>
         {(project.stagedIn || project.result) && (
@@ -50,6 +57,14 @@ function CaseStudyCard({ project }: { project: Project }) {
           </p>
         )}
         {project.summary && <p style={{ fontSize: '0.875rem', lineHeight: 1.7, color: '#6B6460', marginTop: '0.75rem' }}>{project.summary}</p>}
+        {project.gallery && project.gallery.length > 0 && (
+          <Link href={`/portfolio/${project.id}`} className="case-link" aria-label={`View all ${project.gallery.length * 2} photos of ${project.title}`}>
+            View all {project.gallery.length * 2} photos
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2 7h10M7 2l5 5-5 5" />
+            </svg>
+          </Link>
+        )}
         {project.feedback && (
           <blockquote style={{ margin: '1rem 0 0', paddingLeft: '1rem', borderLeft: '2px solid #C9A96E' }}>
             <p className="font-display" style={{ fontSize: '1.0625rem', fontStyle: 'italic', lineHeight: 1.6, color: '#4A4540' }}>

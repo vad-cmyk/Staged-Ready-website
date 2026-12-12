@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/data/site';
+import { projects } from '@/data/projects';
 
 // Canonical, indexable pages only — no /thank-you (noindex).
 const routes = [
@@ -16,7 +17,10 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(({ path, priority }) => ({
+  const caseStudies = projects
+    .filter((p) => p.gallery?.length)
+    .map((p) => ({ path: `/portfolio/${p.id}`, priority: 0.6 }));
+  return [...routes, ...caseStudies].map(({ path, priority }) => ({
     url: `${SITE.url}${path}`,
     lastModified: new Date(),
     priority,

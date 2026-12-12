@@ -695,6 +695,76 @@ body {
 }
 #lightbox-close:hover { background: rgba(201,169,110,0.3); }
 
+#lightbox-prev,
+#lightbox-next {
+  position: absolute;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.5rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(242,237,232,0.12);
+  color: #F2EDE8;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease;
+}
+#lightbox.has-set #lightbox-prev,
+#lightbox.has-set #lightbox-next { display: flex; }
+#lightbox-prev { left: 1.25rem; }
+#lightbox-next { right: 1.25rem; }
+#lightbox-prev:hover, #lightbox-next:hover { transform: scale(1.08); background: rgba(201,169,110,0.3); }
+#lightbox-prev:active, #lightbox-next:active { transform: scale(0.95); }
+#lightbox-prev:focus-visible, #lightbox-next:focus-visible, #lightbox-close:focus-visible { outline: 2px solid #C9A96E; outline-offset: 2px; }
+#lightbox-count {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: rgba(242,237,232,0.8);
+}
+
+/* ─── Case-study pages ─── */
+.case-photo-label {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 1;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F8F5F1;
+  background: rgba(45,41,38,0.72);
+  padding: 0.3rem 0.5rem;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.gallery-item:focus-visible { outline: 2px solid #C9A96E; outline-offset: 3px; }
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #84672B;
+  text-decoration: none;
+}
+.case-link svg { transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.case-link:hover svg { transform: translateX(4px); }
+.case-link:hover { color: #2D2926; }
+.case-link:active svg { transform: translateX(1px); }
+.case-link:focus-visible, .case-title-link:focus-visible { outline: 2px solid #C9A96E; outline-offset: 3px; border-radius: 2px; }
+.case-title-link { color: inherit; text-decoration: none; }
+.case-title-link:hover { text-decoration: underline; text-decoration-color: #A8844A; text-underline-offset: 4px; }
+
 /* ─── Mobile Nav ─────────────────────────────────────────── */
 #mobile-menu {
   display: none;
