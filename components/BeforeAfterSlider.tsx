@@ -7,9 +7,22 @@ type Props = {
   afterImage: string;
   beforeLabel?: string;
   afterLabel?: string;
+  /** Describes each photo for screen readers; falls back to the labels. */
+  beforeAlt?: string;
+  afterAlt?: string;
+  /** CSS aspect-ratio of the frame, e.g. '4 / 5' for portrait photos. */
+  aspectRatio?: string;
 };
 
-export default function BeforeAfterSlider({ beforeImage, afterImage, beforeLabel = 'Before', afterLabel = 'After' }: Props) {
+export default function BeforeAfterSlider({
+  beforeImage,
+  afterImage,
+  beforeLabel = 'Before',
+  afterLabel = 'After',
+  beforeAlt,
+  afterAlt,
+  aspectRatio = '4 / 3',
+}: Props) {
   const [position, setPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
@@ -40,19 +53,21 @@ export default function BeforeAfterSlider({ beforeImage, afterImage, beforeLabel
     <div
       ref={containerRef}
       className="relative select-none"
-      style={{ aspectRatio: '4 / 3', overflow: 'hidden', borderRadius: '4px', touchAction: 'none' }}
+      style={{ aspectRatio, overflow: 'hidden', borderRadius: '4px', touchAction: 'pan-y' }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={afterImage} alt={afterLabel} className="absolute inset-0 w-full h-full object-cover" draggable={false} />
+      <img src={afterImage} alt={afterAlt ?? afterLabel} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" draggable={false} />
       <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={beforeImage}
-          alt={beforeLabel}
+          alt={beforeAlt ?? beforeLabel}
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full object-cover"
           style={{ width: `${(100 / position) * 100 || 0}%`, maxWidth: 'none' }}
           draggable={false}

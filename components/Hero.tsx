@@ -1,17 +1,24 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
+
+const HERO_ALT =
+  'Staged living room in a new-development apartment in Norwich, with a grey velvet corner sofa, orange cushions and abstract artwork';
 
 export default function Hero() {
+  // Wide crop for tablets and desktops, the full portrait photo for phones
+  const common = { alt: HERO_ALT, fill: true, priority: true, sizes: '100vw' };
+  const {
+    props: { srcSet: wideSrcSet },
+  } = getImageProps({ ...common, src: '/images/hero/norwich-living-room-wide.jpg' });
+  const { props: tallProps } = getImageProps({ ...common, src: '/images/hero/norwich-living-room-tall.jpg' });
+
   return (
     <section id="hero" className="grain relative">
       <div className="hero-bg" id="hero-bg">
-        <Image
-          src="/brand_assets/IMG_1601.jpg"
-          alt="Staged open-plan barn conversion with teal sofas, mustard cushions and a navy kitchen"
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
-        />
+        <picture>
+          <source media="(min-width: 768px)" srcSet={wideSrcSet} sizes="100vw" />
+          {/* eslint-disable-next-line jsx-a11y/alt-text */}
+          <img {...tallProps} style={{ ...tallProps.style, objectFit: 'cover', objectPosition: 'center 60%' }} />
+        </picture>
       </div>
       <div className="hero-overlay" />
       <div className="hero-tint" />

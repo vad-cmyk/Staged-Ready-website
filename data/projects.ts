@@ -39,6 +39,11 @@ export type Project = {
   stagedIn?: string;
   result?: string;
   summary?: string;
+  /** Screen-reader descriptions of the before/after photos */
+  beforeAlt?: string;
+  afterAlt?: string;
+  /** Photo frame shape, e.g. '4 / 5' for portrait shots (default '4 / 3') */
+  aspectRatio?: string;
   /** A short client quote shown on the card, e.g. "Jaz made the whole process effortless." */
   feedback?: string;
 };
@@ -47,6 +52,49 @@ export type Project = {
 // beforeImage + feedback: [VAD TO SUPPLY] — the card upgrades itself to a
 // before/after slider and shows the quote as soon as they're added here.
 export const projects: Project[] = [
+  // Norwich new development — 3 apartments staged for sale in 8 days (Dec 2026).
+  // Results confirmed by Vad: apartments 2 and 6 sold within 2 weeks of staging.
+  {
+    id: 'norwich-development-apartment-2',
+    title: 'New Development, Apartment 2',
+    propertyType: 'sale',
+    location: 'Norwich',
+    beforeImage: '/images/portfolio/norwich-apt2-before.jpg',
+    afterImage: '/images/portfolio/norwich-apt2-after.jpg',
+    beforeAlt: 'Apartment 2 before staging: an empty room with pale blue walls and pink carpet',
+    afterAlt: 'Apartment 2 after staging: a double bed, cream loveseat, desk and artwork on a jute rug',
+    aspectRatio: '4 / 5',
+    stagedIn: '8 days (all three apartments)',
+    result: 'Sold within 2 weeks of staging',
+    summary: 'One of three apartments in a new development block, staged for sale throughout.',
+  },
+  {
+    id: 'norwich-development-apartment-6',
+    title: 'New Development, Apartment 6',
+    propertyType: 'sale',
+    location: 'Norwich',
+    beforeImage: '/images/portfolio/norwich-apt6-before.jpg',
+    afterImage: '/images/portfolio/norwich-apt6-after.jpg',
+    beforeAlt: 'Apartment 6 before staging: an empty panelled living room with bare pine floorboards',
+    afterAlt: 'Apartment 6 after staging: a cream sofa, armchairs, leather pouffes and a coffee table on a woven rug',
+    aspectRatio: '4 / 5',
+    stagedIn: '8 days (all three apartments)',
+    result: 'Sold within 2 weeks of staging',
+    summary: 'Open-plan living, dining, bedrooms and bathrooms furnished and styled for viewings.',
+  },
+  {
+    id: 'norwich-development-apartment-5',
+    title: 'New Development, Apartment 5',
+    propertyType: 'sale',
+    location: 'Norwich',
+    beforeImage: '/images/portfolio/norwich-apt5-before.jpg',
+    afterImage: '/images/portfolio/norwich-apt5-after.jpg',
+    beforeAlt: 'Apartment 5 before staging: an empty panelled bedroom with grey carpet',
+    afterAlt: 'Apartment 5 after staging: an upholstered bed, bench, bedside lamps and artwork',
+    aspectRatio: '4 / 5',
+    stagedIn: '8 days (all three apartments)',
+    summary: 'Panelled period-style rooms staged to show buyers the space and light.',
+  },
   {
     id: 'barn-conversion-serviced-accommodation',
     title: 'Barn Conversion Short-Let',

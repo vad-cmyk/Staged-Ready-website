@@ -16,7 +16,13 @@ function CaseStudyCard({ project }: { project: Project }) {
   return (
     <div className="reveal" style={{ background: '#FFFFFF', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(74,69,64,0.08)' }}>
       {project.beforeImage && project.afterImage ? (
-        <BeforeAfterSlider beforeImage={project.beforeImage} afterImage={project.afterImage} />
+        <BeforeAfterSlider
+          beforeImage={project.beforeImage}
+          afterImage={project.afterImage}
+          beforeAlt={project.beforeAlt}
+          afterAlt={project.afterAlt}
+          aspectRatio={project.aspectRatio}
+        />
       ) : project.afterImage || project.beforeImage ? (
         <div style={{ position: 'relative', aspectRatio: '4 / 3' }}>
           <Image
